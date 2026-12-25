@@ -39,7 +39,7 @@
       "cause": "時光機的增量備份要靠上一次成功時留在本機的參考快照，才知道哪些檔案改過。快照被系統清掉後（本機磁碟快滿時，可清除的快照會先被回收），每次備份都要對整個資料卷做一致性掃描，資料量大時要好幾個小時；途中只要有一個檔案出錯，整次作廢，下一次又從頭掃。要讓一次備份完整跑完，之後才有新的參考快照。",
       "confirm": [ "tmutil listlocalsnapshotdates /" ],
       "fixes": [
-        { "id": "exclude-regenerable", "action": "用 tm-fix.sh sizes 找出可以重新下載或重建的大資料夾（音源庫、模型、快取、遊戲、編譯產物、雲端資料夾的本機副本），經使用者同意後排除，縮小掃描範圍", "class": "ask", "command": "tmutil addexclusion <路徑>", "side_effects": "被排除的資料夾不會出現在之後的備份裡。可用 tmutil removeexclusion <路徑> 撤回。這種排除記在資料夾本身，資料夾被刪掉重建時會失效", "verify": "tmutil isexcluded -X <路徑> 的 IsExcluded 是 1", "evidence": "unverified" },
+        { "id": "exclude-regenerable", "action": "用 tm-fix.sh sizes 找出可以重新下載或重建的大資料夾（音源庫、模型、快取、遊戲、編譯產物），經使用者同意後排除，縮小掃描範圍", "class": "ask", "command": "tmutil addexclusion <路徑>", "side_effects": "被排除的資料夾不會出現在之後的備份裡。可用 tmutil removeexclusion <路徑> 撤回。這種排除記在資料夾本身，資料夾被刪掉重建時會失效", "verify": "tmutil isexcluded -X <路徑> 的 IsExcluded 是 1", "evidence": "unverified" },
         { "id": "let-one-backup-finish", "action": "接上電源、讓 Mac 不睡眠、備份碟一直接著，直到一次備份完成", "class": "user", "side_effects": "可能要好幾個小時", "verify": "再量一次，days_since_last_backup 是 0、reference_snapshot 是 present", "evidence": "unverified" },
         { "id": "start-backup", "action": "立刻開始一次備份，不等排程", "class": "ask", "command": "tmutil startbackup --auto", "side_effects": "會在背景跑很久，期間備份碟要一直接著", "verify": "tmutil status 的 Running 是 1", "evidence": "unverified" },
         { "id": "free-source-space", "action": "整理本機磁碟，讓剩餘空間超過一成，參考快照才不會再被回收", "class": "user", "evidence": "unverified" }

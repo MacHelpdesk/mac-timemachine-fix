@@ -92,5 +92,10 @@ n="$(TM_FIX_LOCAL_KB="$TMPD/bad.json" /bin/bash "$TOOL" list 2>/dev/null | grep 
 bad_lines="$(grep -vE '^(#|$)' plugin/data/candidates.tsv | awk -F'\t' 'NF!=3 || ($2!="regenerable" && $2!="personal" && $2!="system") || $3==""')"
 [ -z "$bad_lines" ] && ok || bad "malformed candidates.tsv lines: $bad_lines"
 
+# cloud-synced folders: deleting a file locally deletes the cloud copy too, so they are
+# asked about one by one and never listed as re-creatable
+got="$(awk -F'\t' '$1=="~/Library/CloudStorage" {print $2}' plugin/data/candidates.tsv)"
+[ "$got" = personal ] && ok || bad "~/Library/CloudStorage has kind '$got', want personal"
+
 echo "test_kb: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]
