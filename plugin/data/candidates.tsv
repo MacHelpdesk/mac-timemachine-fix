@@ -20,7 +20,7 @@
 ~/Library/Developer/Xcode/iOS DeviceSupport	regenerable	Xcode 裝置除錯符號
 ~/Library/Developer/Toolchains	regenerable	Swift 工具鏈
 ~/Library/Containers/com.docker.docker	personal	Docker 映像與容器；volume 裡可能有資料庫
-~/Library/CloudStorage	regenerable	Dropbox、OneDrive、Google Drive 的本機副本，雲端已有一份
+~/Library/CloudStorage	personal	Dropbox、OneDrive、Google Drive 等同步資料夾。雲端那份會跟著本機一起刪，不是獨立備份；排除後誤刪時只能靠該服務的版本紀錄
 ~/Library/Application Support/Steam/steamapps	regenerable	Steam 遊戲
 /Users/Shared/Epic Games	regenerable	Epic 遊戲
 /Users/Shared/* Library	regenerable	Native Instruments 等音源庫，可從官方程式重新下載
