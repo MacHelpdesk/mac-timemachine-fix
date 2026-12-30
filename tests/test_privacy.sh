@@ -84,6 +84,12 @@ for text in "$U${AT}example.com.evil.tw" "$U${AT}example.community" "see u${AT}g
   [ "$(check "$text")" = 1 ] && ok || bad "not flagged: $text"
 done
 
+# a hyphen right after the address does not hide it, as in the end of an HTML comment
+for text in "<!--u${AT}gmail.com-->" "u${AT}gmail.com- then"; do
+  [ "$(check "$text")" = 1 ] && ok || bad "not flagged: $text"
+done
+[ "$(check "<!--u${AT}example.com-->")" = 0 ] && ok || bad "an example address at the end of an HTML comment was flagged"
+
 # git colour configuration does not change the result
 [ "$(check_color "contact $U${AT}example.com")" = 0 ] && ok || bad "color.ui=always changed the result for an example address"
 
